@@ -1,30 +1,17 @@
-import { Routes, Route } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
+// App.jsx
+import { Routes, Route, Navigate } from "react-router-dom";
+import Layout from "@/components/Layout";
+import SignInPage from "@/pages/SignInPage";
+import SignUpPage from "@/pages/SignUpPage";
 
-function Home() {
-  return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-bold">Voterax Organizer</h1>
-      <Button>Get Started</Button>
-    </div>
-  )
-}
-
-function About() {
-  return (
-    <div className="flex min-h-svh items-center justify-center">
-      <h1 className="text-2xl font-bold">About</h1>
-    </div>
-  )
-}
-
-function App() {
+export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Navigate to="/signin" replace />} />
+        <Route path="/signin" element={<SignInPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+      </Route>
     </Routes>
-  )
+  );
 }
-
-export default App
